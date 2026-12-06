@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8ddea">
+<title>Lawan & Luiza — Written in the Stars</title>
+<style>
+:root{--rose:#d96f9b;--plum:#824866;--ink:#69475b;--pale:#fff8fc;--soft:#f8d9e7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#fff9fc 0%,#f9e1ec 42%,#efc4d9 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff9 1px,transparent 2px);background-size:83px 83px,137px 137px;background-position:0 0,37px 61px;animation:starDrift 28s linear infinite}
+body:after{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,#fff5,transparent,#e9a8c7aa,transparent);filter:blur(80px);opacity:.45;animation:aurora 22s ease-in-out infinite alternate}
+@keyframes starDrift{to{background-position:83px 166px,174px 0}}
+@keyframes aurora{to{transform:rotate(25deg) scale(1.12)}}
+.glow{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(75px);opacity:.3;z-index:-1;pointer-events:none;animation:glowFloat 9s ease-in-out infinite alternate}
+.glow.a{background:#ed9cbe;top:5%;left:-150px}.glow.b{background:#c6a8e8;right:-160px;top:48%;animation-delay:-4s}
+@keyframes glowFloat{to{transform:translate(45px,65px) scale(1.2)}}
+.wrap{width:min(940px,92%);margin:auto;padding:22px 0 55px}
+nav{display:flex;justify-content:center;gap:clamp(12px,4vw,30px);flex-wrap:wrap;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+nav a{color:#986d84;text-decoration:none;padding:10px 2px;transition:color .3s,transform .3s}
+nav a:hover{color:#c44f83;transform:translateY(-3px)}
+.hero{text-align:center;padding:70px 10px 45px;position:relative}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a16f89;animation:fadeUp 1s both}
+h1{font-size:clamp(48px,11vw,92px);font-weight:normal;line-height:.95;margin:22px 0 17px;color:#92516f;text-shadow:0 4px 0 #fff9;animation:titleIn 1.3s cubic-bezier(.2,.8,.2,1) both}
+h1 .pink{color:#d8759d;display:inline-block;animation:heartbeat 1.8s ease-in-out infinite}
+.subtitle{font-size:clamp(18px,3vw,24px);color:#956b81;animation:fadeUp 1.3s .3s both}
+.hero-orbit{height:54px;margin:23px auto 0;position:relative;width:170px}
+.hero-orbit:before{content:"";position:absolute;width:130px;height:30px;border:1px solid #d78aaa88;border-radius:50%;left:20px;top:10px;transform:rotate(-18deg)}
+.hero-orbit span{position:absolute;left:80px;top:7px;color:#d8759d;font-size:25px;animation:orbit 5s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg) translateX(66px) rotate(-360deg)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.23)}}
+@keyframes titleIn{from{opacity:0;transform:translateY(30px) scale(.94);letter-spacing:.08em}to{opacity:1;transform:none;letter-spacing:normal}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.72);border:1px solid #fff;border-radius:28px;padding:clamp(23px,5vw,45px);margin:23px auto;box-shadow:0 18px 50px #a65f7d1b;backdrop-filter:blur(10px);transition:transform .4s,box-shadow .4s;animation:cardFloat 7s ease-in-out infinite}
+.card:nth-of-type(even){animation-delay:-3.5s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 60px #a65f7d30}
+@keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.section-label{text-align:center;font:10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ad7892}
+h2{text-align:center;font-size:clamp(27px,5vw,40px);font-weight:normal;color:#92516f;margin:12px 0 25px}
+.names{display:flex;justify-content:center;align-items:center;gap:17px;flex-wrap:wrap;font-size:clamp(27px,5vw,39px);color:#92516f;margin-bottom:20px}
+.names .heart{color:#d8759d;animation:heartbeat 1.8s infinite}
+.note{text-align:center;font-size:clamp(18px,3.4vw,23px);line-height:1.7;max-width:650px;margin:0 auto}
+.countries{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(8px,3vw,24px);margin-top:28px}
+.country{text-align:center;min-width:0}
+.flag-box{width:min(210px,100%);aspect-ratio:3/2;margin:0 auto 16px;border-radius:12px;overflow:hidden;box-shadow:0 10px 25px #79536b25;border:3px solid #fff;animation:flagWave 4s ease-in-out infinite;transform-origin:left center}
+.country:nth-child(3) .flag-box{animation-delay:-2s}
+@keyframes flagWave{0%,100%{transform:perspective(500px) rotateY(-3deg) rotateZ(-.5deg)}50%{transform:perspective(500px) rotateY(5deg) rotateZ(.5deg)}}
+.flag-box svg{width:100%;height:100%;display:block}
+.country h3{font-size:clamp(18px,3.6vw,25px);font-weight:normal;color:#92516f;margin:0}
+.country p{font:11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#a17a8e;margin:7px 0 0}
+.bridge{font-size:clamp(25px,5vw,42px);color:#d8759d;animation:heartbeat 2s infinite}
+.bridge small{display:block;font:9px Arial,sans-serif;letter-spacing:.12em;margin-top:8px;color:#a77b91}
+.stars{text-align:center;color:#d27a9f;letter-spacing:.45em;margin:0 0 20px;animation:twinkle 2.5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.45;text-shadow:0 0 14px #d8759d}}
+.quote{text-align:center;font-size:clamp(21px,4vw,29px);line-height:1.6;color:#89516e;margin:0 auto;max-width:680px}
+.quote small{display:block;margin-top:18px;font:10px Arial,sans-serif;letter-spacing:.2em;color:#a77b91}
+.timeline{display:grid;gap:18px;max-width:620px;margin:auto}
+.moment{display:grid;grid-template-columns:38px 1fr;gap:13px;align-items:start}
+.moment .dot{width:32px;height:32px;border-radius:50%;background:#f8dfeb;color:#c46b91;display:grid;place-items:center;animation:heartbeat 3s infinite}
+.moment p{margin:3px 0 0;line-height:1.6}
+.moment strong{display:block;color:#92516f;font-size:18px;font-weight:normal;margin-bottom:4px}
+footer{text-align:center;padding:28px 10px 0;color:#a17a8e;font-size:14px}
+footer span{color:#d8759d;animation:heartbeat 2s infinite;display:inline-block}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.floaties i{position:absolute;bottom:-50px;color:#d8759d;opacity:0;animation:rise linear infinite;font-style:normal;text-shadow:0 2px 10px #fff}
+.floaties i:nth-child(1){left:8%;font-size:20px;animation-duration:13s;animation-delay:0s}
+.floaties i:nth-child(2){left:22%;font-size:13px;animation-duration:17s;animation-delay:4s}
+.floaties i:nth-child(3){left:39%;font-size:24px;animation-duration:15s;animation-delay:2s}
+.floaties i:nth-child(4){left:61%;font-size:16px;animation-duration:19s;animation-delay:7s}
+.floaties i:nth-child(5){left:78%;font-size:22px;animation-duration:14s;animation-delay:3s}
+.floaties i:nth-child(6){left:92%;font-size:14px;animation-duration:18s;animation-delay:9s}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.65}85%{opacity:.55}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.shooting{position:fixed;top:16%;left:-15%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff,#eaa4c4,transparent);transform:rotate(-22deg);z-index:2;pointer-events:none;animation:shoot 9s ease-in-out infinite}
+@keyframes shoot{0%,70%,100%{left:-20%;top:12%;opacity:0}72%{opacity:1}82%{left:120%;top:45%;opacity:0}}
+@media(max-width:520px){.hero{padding-top:52px}.card{border-radius:22px}.countries{gap:6px}.flag-box{border-radius:8px}.bridge small{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow a"></div><div class="glow b"></div><div class="shooting"></div>
+<div class="floaties" aria-hidden="true"><i>♡</i><i>✦</i><i>♥</i><i>✧</i><i>♡</i><i>✦</i></div>
+<main class="wrap">
+<nav><a href="#home">Home</a><a href="#us">Our story</a><a href="#places">Our places</a><a href="#promise">A little note</a></nav>
+<header class="hero" id="home">
+  <div class="kicker">A tiny corner of the universe, just for us</div>
+  <h1>Our Little<br>Universe <span class="pink">♡</span></h1>
+  <div class="subtitle">Lawan <span style="color:#d8759d">♥</span> Luiza</div>
+  <div class="hero-orbit"><span>✦</span></div>
+</header>
+
+<section class="card" id="us">
+  <div class="section-label">two hearts, one story</div>
+  <h2>A world of our own</h2>
+  <div class="names"><span>Lawan</span><span class="heart">♡</span><span>Luiza</span></div>
+  <p class="note">In a world with so many people and places, our paths found each other. And somehow, that made the world feel a little smaller and a lot more beautiful.</p>
+</section>
+
+<section class="card" id="places">
+  <div class="section-label">two homelands, one shared sky</div>
+  <h2>From Kurdistan to Ingushetia</h2>
+  <div class="countries">
+    <div class="country">
+      <div class="flag-box" title="Kurdistan flag">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Flag of Kurdistan: red, white and green stripes with a golden sun">
+          <rect width="300" height="66.67" fill="#ed1c24"/><rect y="66.67" width="300" height="66.66" fill="#fff"/><rect y="133.33" width="300" height="66.67" fill="#00843d"/>
+          <g transform="translate(150 100)" fill="#f7d116">
+            <circle r="22"/>
+            <g id="rays">
+              <path d="M-5,-29 L0,-51 L5,-29 Z"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(11.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(22.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(33.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(45)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(56.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(67.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(78.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(90)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(101.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(112.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(123.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(135)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(146.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(157.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(168.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(180)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(191.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(202.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(213.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(225)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(236.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(247.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(258.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(270)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(281.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(292.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(303.75)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(315)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(326.25)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(337.5)"/>
+              <path d="M-5,-29 L0,-51 L5,-29 Z" transform="rotate(348.75)"/>
+            </g>
+            <circle r="14" fill="#fff"/>
+            <circle r="11" fill="#f7d116"/>
+          </g>
+        </svg>
+      </div>
+      <h3>Lawan</h3><p>Kurdistan</p>
+    </div>
+    <div class="bridge">♡<small>ONE SKY</small></div>
+    <div class="country">
+      <div class="flag-box" title="Flag of Ingushetia">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Flag of Ingushetia: green stripes, white field and red solar symbol">
+          <rect width="300" height="33.33" fill="#00933d"/><rect y="33.33" width="300" height="133.34" fill="#fff"/><rect y="166.67" width="300" height="33.33" fill="#00933d"/>
+          <g transform="translate(150 100)" fill="none" stroke="#d91800" stroke-width="5" stroke-linecap="round">
+            <circle r="12"/>
+            <path d="M0 -12 V-39 C0 -51 17 -51 17 -39" />
+            <path d="M0 -12 V-39 C0 -51 17 -51 17 -39" transform="rotate(120)"/>
+            <path d="M0 -12 V-39 C0 -51 17 -51 17 -39" transform="rotate(240)"/>
+          </g>
+        </svg>
+      </div>
+      <h3>Luiza</h3><p>Ingushetia</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:30px">Different homelands, different horizons — but the same moon above us.</p>
+</section>
+
+<section class="card" id="promise">
+  <div class="stars">✦　✧　♡　✧　✦</div>
+  <div class="section-label">a little note to keep</div>
+  <h2>Written in the stars</h2>
+  <p class="quote">“Some distances are measured in kilometres. The things that matter most are measured in memories, kindness, and the moments we share.”<small>FOR LAWAN & LUIZA</small></p>
+</section>
+
+<section class="card">
+  <div class="section-label">the next chapters</div>
+  <h2>Our story keeps growing</h2>
+  <div class="timeline">
+    <div class="moment"><div class="dot">♡</div><p><strong>The beginning</strong>A meeting that became an important part of our story.</p></div>
+    <div class="moment"><div class="dot">✦</div><p><strong>Across the distance</strong>Two places, messages, calls, and little moments to treasure.</p></div>
+    <div class="moment"><div class="dot">∞</div><p><strong>More memories ahead</strong>There is still so much of our story left to write.</p></div>
+  </div>
+</section>
+<footer>Made with care, beneath the same sky <span>♡</span></footer>
+</main>
+</body>
+</html>
